@@ -75,7 +75,11 @@ export class LoansService {
   }
 
   async findAll() {
-    const loans = await this.loanModel.find();
+    const loans = await this.loanModel.find().populate({
+      path: 'physical_item_id',
+      select: 'book_id barcode',
+      populate: { path: 'book_id', select: 'title author isbn' },
+    });
     return loans.map((loan) => this.withComputedStatus(loan));
   }
 
